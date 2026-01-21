@@ -1,0 +1,134 @@
+.watch-card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-border);
+  position: relative;
+}
+
+.watch-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px var(--color-accent);
+}
+
+.watch-card:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px var(--color-accent-light),
+    0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.watch-card__image-container {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);
+}
+
+.watch-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.watch-card:hover .watch-card__image {
+  transform: scale(1.08);
+}
+
+.watch-card__badge {
+  position: absolute;
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+}
+
+.watch-card__badge--category {
+  top: 12px;
+  left: 12px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.watch-card__badge--out-of-stock {
+  top: 12px;
+  right: 12px;
+  background: var(--color-muted);
+  color: var(--color-text);
+}
+
+.watch-card__content {
+  padding: 1.5rem;
+}
+
+.watch-card__brand {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.25rem;
+}
+
+.watch-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.watch-card__specs {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1rem 0;
+}
+
+.watch-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.watch-card__price {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.watch-card__action {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.watch-card:hover .watch-card__action {
+  transform: translateX(4px);
+}
+
+@media (max-width: 640px) {
+  .watch-card__content {
+    padding: 1rem;
+  }
+  
+  .watch-card__title {
+    font-size: 1.2rem;
+  }
+  
+  .watch-card__price {
+    font-size: 1.1rem;
+  }
+}
